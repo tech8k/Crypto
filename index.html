@@ -3,272 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BTC Marktstruktur</title>
+<title>Bitcoin-Lage</title>
 <style>
-:root{--bg:#12161c;--panel:#1a2029;--line:#2a323e;--tx:#e6e9ee;--mu:#8a94a3;--up:#5fb88a;--dn:#e0706a;--ac:#e2b45c;color-scheme:dark}
+:root{--bg:#12161c;--panel:#1a2029;--line:#2a323e;--tx:#e6e9ee;--mu:#98a2b1;--up:#5fb88a;--dn:#e0706a;--ac:#e2b45c;color-scheme:dark}
 @media (prefers-color-scheme:light){:root{--bg:#f3f4f6;--panel:#fff;--line:#d9dde3;--tx:#1b2028;--mu:#5d6675;--up:#1f8a5b;--dn:#c0392b;--ac:#9a6b00;color-scheme:light}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,"Segoe UI",sans-serif;padding:14px;max-width:1000px;margin-inline:auto}
-h1{font-size:21px;margin:0 0 2px}h2{font-size:16px;margin:0 0 10px}
-.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:14px;max-width:640px;margin-inline:auto}
+h1{font-size:20px;margin:0}
+h2{font-size:16px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
 .sub{color:var(--mu);font-size:13px}
-button{background:var(--ac);color:#1b1500;border:0;border-radius:6px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
-button.sec{background:transparent;color:var(--mu);border:1px solid var(--line)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-section{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
-.wrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--mu);font-weight:500;font-size:13px}
-.up{color:var(--up)}.dn{color:var(--dn)}.na{color:var(--mu)}.ac{color:var(--ac)}
-.big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
-.kpis{display:flex;flex-wrap:wrap;gap:20px}
-.kpis div span{display:block;color:var(--mu);font-size:13px}
-label{display:block;color:var(--mu);font-size:13px;margin:8px 0 3px}
-input,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
-.links a{color:var(--ac);margin-right:14px}
-#status{font-size:13px;color:var(--mu);margin-bottom:10px}
-#sig{font-size:32px;font-weight:800}
-.bar{height:10px;border-radius:5px;background:var(--line);position:relative;margin:10px 0 4px}
-.bar i{position:absolute;top:-3px;width:4px;height:16px;background:var(--tx);border-radius:2px;left:50%}
+button{background:var(--ac);color:#1b1500;border:0;border-radius:8px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+#sig{font-size:34px;font-weight:800;line-height:1.15}
+.bar{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--dn),var(--line) 50%,var(--up));position:relative;margin:14px 0 4px;opacity:.9}
+.bar i{position:absolute;top:-4px;width:5px;height:18px;background:var(--tx);border-radius:3px;left:calc(50% - 2px)}
 .sc{display:flex;justify-content:space-between;color:var(--mu);font-size:12px}
-td.l{white-space:normal;text-align:left;color:var(--mu);font-size:13px}
+.up{color:var(--up)}.dn{color:var(--dn)}.ac{color:var(--ac)}.na{color:var(--mu)}
+.grp h2{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--mu);flex:none}
+.dot.g{background:var(--up)}.dot.r{background:var(--dn)}.dot.y{background:var(--ac)}
+.grp ul{margin:8px 0 0;padding-left:18px}
+.grp li{margin:4px 0}
+.kpi{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+.kpi b{font-size:26px;font-variant-numeric:tabular-nums}
+details{margin:12px 0}
+summary{cursor:pointer;color:var(--ac);font-weight:600}
+label{display:block;color:var(--mu);font-size:14px;margin:10px 0 4px}
+input{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+a{color:var(--ac)}
+#status{font-size:13px;color:var(--mu)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mu);font-weight:500}
 </style>
 </head>
 <body>
 <div class="top">
-  <div><h1>Bitcoin Marktstruktur</h1><div class="sub" id="ts">Noch nicht aktualisiert</div></div>
-  <div><button id="go">Aktualisieren</button> <button class="sec" id="clr">Verlauf löschen</button></div>
+  <div><h1>Bitcoin-Lage</h1><div class="sub" id="ts">Tippe auf „Aktualisieren“</div></div>
+  <button id="go">Aktualisieren</button>
 </div>
 <div id="status"></div>
 
-<section>
-  <h2>Marktlage-Signal</h2>
+<div class="card">
   <div id="sig" class="na">–</div>
   <div class="bar"><i id="pin"></i></div>
   <div class="sc"><span>Verkaufen</span><span>Halten</span><span>Kaufen</span></div>
-  <p id="phase" style="margin:10px 0 0"></p>
-  <div class="sub" id="conf"></div>
-  <div class="wrap" style="margin-top:8px"><table id="tFac"><thead><tr><th>Faktor</th><th>Wert</th><th>Wirkung</th><th>Gewicht</th></tr></thead><tbody></tbody></table></div>
-  <p class="sub">Regelbasierte Gewichtung öffentlicher Daten. Nicht backgetestet, keine Prognose und keine Anlageberatung. Ein Signal ist nur so gut wie die Datenlage. Triff Entscheidungen nie allein darauf.</p>
-</section>
+  <p id="phase" style="margin:14px 0 0"></p>
+  <p id="hint" class="sub" style="margin:8px 0 0"></p>
+</div>
 
-<section>
-  <div class="kpis">
-    <div><span>Kurs (Binance Spot)</span><b class="big" id="price">–</b> <small id="dprice"></small></div>
-    <div><span>Open Interest (3 Börsen)</span><b class="big" id="oi">–</b> <small id="doi"></small></div>
-    <div><span>Ø Funding je 8h</span><b class="big" id="fund">–</b></div>
+<div class="card kpi">
+  <div><span class="sub">Kurs</span><br><b id="price">–</b></div>
+  <div><span class="sub">24 Stunden</span><br><b id="dp">–</b></div>
+  <div><span class="sub">Marktstimmung</span><br><b id="fg">–</b></div>
+</div>
+
+<div id="groups"></div>
+
+<details>
+  <summary>Optional: ETF-Zahl eintragen</summary>
+  <div class="card">
+    <p class="sub" style="margin-top:0">Bitcoin-ETFs zeigen, ob große Anleger Geld ein- oder auslagern. Öffne <a href="https://farside.co.uk/btc/" target="_blank" rel="noopener">Farside</a>, nimm die Zeile „Total“ der letzten 5 Handelstage und addiere sie (in Millionen Dollar, Minus bei Abflüssen). Der Wert fließt dann ins Signal ein.</p>
+    <label for="etf">Summe der letzten 5 Tage (Mio. $)</label>
+    <input id="etf" inputmode="decimal" placeholder="z. B. -1800">
+    <p><button id="save">Speichern</button></p>
   </div>
-</section>
+</details>
 
-<section>
-  <h2>Derivate nach Börse</h2>
-  <div class="wrap"><table id="tDer"><thead><tr><th>Börse</th><th>OI (BTC)</th><th>OI (USD)</th><th>Funding / 8h</th></tr></thead><tbody></tbody></table></div>
-</section>
+<details>
+  <summary>Verlauf des Signals</summary>
+  <div class="card"><table id="tH"><thead><tr><th>Zeit</th><th>Kurs</th><th>Signal</th></tr></thead><tbody></tbody></table>
+  <p><button id="clr" style="background:transparent;color:var(--mu);border:1px solid var(--line)">Verlauf löschen</button></p></div>
+</details>
 
-<section>
-  <h2>Spot nach Börse</h2>
-  <div class="wrap"><table id="tSpot"><thead><tr><th>Börse</th><th>Kurs</th><th>24h-Volumen (BTC)</th></tr></thead><tbody></tbody></table></div>
-</section>
-
-<section>
-  <h2>CVD der letzten 24 Stunden (Binance, aus Taker-Volumen)</h2>
-  <div class="kpis">
-    <div><span>Spot-CVD (BTC)</span><b class="big" id="scvd">–</b></div>
-    <div><span>Futures-CVD (BTC)</span><b class="big" id="fcvd">–</b></div>
-    <div><span>Taker-Kaufanteil Spot / Futures</span><b id="tk">–</b></div>
-  </div>
-</section>
-
-<section>
-  <h2>Stablecoin-Liquidität (DefiLlama)</h2>
-  <div class="kpis">
-    <div><span>USDT</span><b class="big" id="usdt">–</b></div>
-    <div><span>USDC</span><b class="big" id="usdc">–</b></div>
-    <div><span>Summe</span><b class="big" id="stab">–</b> <small id="dstab"></small></div>
-  </div>
-</section>
-
-<section>
-  <h2>Manuell eintragen</h2>
-  <div class="sub">Dafür gibt es keine freie Schnittstelle. Der ETF-Wert fließt in das Signal ein.</div>
-  <div class="grid">
-    <div><label for="etf">ETF-Netto-Flow letzte 5 Handelstage (Mio. USD, Farside)</label><input id="etf" inputmode="decimal" placeholder="z. B. -1800"></div>
-    <div><label for="etf1">ETF-Netto-Flow letzter Tag (Mio. USD)</label><input id="etf1" inputmode="decimal" placeholder="z. B. 340"></div>
-    <div><label for="up">Liquidations-Cluster oberhalb (Preis, Größe)</label><input id="up" placeholder="z. B. 49.500 / 120 Mio."></div>
-    <div><label for="dn">Liquidations-Cluster unterhalb (Preis, Größe)</label><input id="dn" placeholder="z. B. 45.800 / 90 Mio."></div>
-  </div>
-  <label for="note">Notiz</label><textarea id="note" rows="2"></textarea>
-  <p class="links">
-    <a href="https://farside.co.uk/btc/" target="_blank" rel="noopener">Farside ETF</a>
-    <a href="https://www.coinglass.com/pro/futures/LiquidationMap" target="_blank" rel="noopener">CoinGlass Liquidationen</a>
-    <a href="https://coinalyze.net/bitcoin/liquidations/" target="_blank" rel="noopener">Coinalyze</a>
-  </p>
-  <button id="save">Eingaben speichern</button>
-</section>
-
-<section>
-  <h2>Verlauf</h2>
-  <div class="wrap"><table id="tHist"><thead><tr><th>Zeit</th><th>Kurs</th><th>OI (BTC)</th><th>Funding</th><th>Spot-CVD</th><th>USDT+USDC</th><th>Signal</th></tr></thead><tbody></tbody></table></div>
-</section>
+<p class="sub">Das Signal fasst öffentliche Marktdaten nach festen Regeln zusammen. Es ist keine Prognose und keine Anlageberatung. Es wurde nicht rückwirkend getestet. Entscheide nie nur danach.</p>
 
 <script>
 const $=id=>document.getElementById(id);
-const KEY="btcMarktstruktur.v2",MAN="btcMarktstruktur.manuell";
+const KEY="btcLage.v1",MAN="btcLage.etf";
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const num=x=>{const n=parseFloat(String(x).replace(",","."));return isFinite(n)?n:null};
 const fmt=(n,d=0)=>n==null?"–":n.toLocaleString("de-DE",{maximumFractionDigits:d,minimumFractionDigits:d});
-const usd=n=>n==null?"–":n>=1e9?fmt(n/1e9,2)+" Mrd. $":fmt(n/1e6,0)+" Mio. $";
 const pct=(a,b)=>a==null||b==null||b===0?null:(a/b-1)*100;
-const sign=n=>n==null?"":(n>0?"+":"")+fmt(n,2)+" %";
-const cls=n=>n==null?"na":n>0?"up":n<0?"dn":"";
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 let errs=[];
-const get=async u=>{const h=u.split("/")[2];try{const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);const r=await fetch(u,{signal:c.signal});clearTimeout(t);if(!r.ok){errs.push(h+": HTTP "+r.status);return null}return await r.json()}catch(e){errs.push(h+": "+(e.name==="AbortError"?"Zeitüberschreitung":"blockiert (Netzwerk/CORS/Sandbox)"));return null}};
-const cvd=k=>{if(!k||!k.length)return null;let c=0,v=0,tb=0;k.forEach(x=>{const vol=+x[5],t=+x[9];c+=2*t-vol;v+=vol;tb+=t});return{cvd:c,share:tb/v*100}};
+const get=async u=>{const h=u.split("/")[2];try{const c=new AbortController();const t=setTimeout(()=>c.abort(),12000);const r=await fetch(u,{signal:c.signal});clearTimeout(t);if(!r.ok){errs.push(h+": HTTP "+r.status);return null}return await r.json()}catch(e){errs.push(h+": "+(e.name==="AbortError"?"Zeitüberschreitung":"blockiert"));return null}};
+const cvd=k=>{if(!k||!k.length)return null;let c=0;k.forEach(x=>{c+=2*(+x[9])-(+x[5])});return c};
 function rsi(c,n=14){if(!c||c.length<n+2)return null;let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>0?g+=d:l-=d}g/=n;l/=n;for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+(d>0?d:0))/n;l=(l*(n-1)+(d<0?-d:0))/n}return l===0?100:100-100/(1+g/l)}
-function setDelta(id,v){const e=$(id);e.textContent=sign(v);e.className=cls(v)}
 
 async function refresh(){
   $("go").disabled=true;errs=[];$("status").textContent="Lade Daten …";
   const A="https://api.binance.com",F="https://fapi.binance.com";
-  const [bF1,bF2,bSpot,by,okT,okOI,okF,cb,kr,kS,kF,sc,kD,oiH,lsr,fng,fH]=await Promise.all([
-    get(F+"/fapi/v1/openInterest?symbol=BTCUSDT"),
-    get(F+"/fapi/v1/premiumIndex?symbol=BTCUSDT"),
+  const [tk,kD,kS,kF,oiH,fnd,lsr,cb,fng,sc]=await Promise.all([
     get(A+"/api/v3/ticker/24hr?symbol=BTCUSDT"),
-    get("https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT"),
-    get("https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT"),
-    get("https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=BTC-USDT-SWAP"),
-    get("https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP"),
-    get("https://api.exchange.coinbase.com/products/BTC-USD/stats"),
-    get("https://api.kraken.com/0/public/Ticker?pair=XBTUSD"),
+    get(A+"/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=210"),
     get(A+"/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=24"),
     get(F+"/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=24"),
-    get("https://stablecoins.llama.fi/stablecoins"),
-    get(A+"/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=210"),
     get(F+"/futures/data/openInterestHist?symbol=BTCUSDT&period=1h&limit=25"),
+    get(F+"/fapi/v1/premiumIndex?symbol=BTCUSDT"),
     get(F+"/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1h&limit=1"),
+    get("https://api.exchange.coinbase.com/products/BTC-USD/stats"),
     get("https://api.alternative.me/fng/?limit=1"),
-    get(F+"/fapi/v1/fundingRate?symbol=BTCUSDT&limit=9")
+    get("https://stablecoins.llama.fi/stablecoins")
   ]);
-  const miss=[];
-  const price=bSpot?+bSpot.lastPrice:null;
-  const dp=bSpot?+bSpot.priceChangePercent:null;
-  // Derivate
-  const b0=by&&by.result&&by.result.list&&by.result.list[0];
-  const ok0=okOI&&okOI.data&&okOI.data[0],of0=okF&&okF.data&&okF.data[0];
-  const der=[{n:"Binance",oi:bF1?+bF1.openInterest:null,f:bF2?+bF2.lastFundingRate*100:null},
-    {n:"Bybit",oi:b0?+b0.openInterest:null,f:b0?+b0.fundingRate*100:null},
-    {n:"OKX",oi:ok0?+ok0.oiCcy:null,f:of0?+of0.fundingRate*100:null}];
-  const tb=$("tDer").tBodies[0];tb.innerHTML="";
-  der.forEach(d=>{if(d.oi==null)miss.push("OI "+d.n);if(d.f==null)miss.push("Funding "+d.n);
-    const r=tb.insertRow();r.innerHTML=`<td>${d.n}</td><td>${d.oi==null?'<span class="na">nicht erreichbar</span>':fmt(d.oi,0)}</td><td>${d.oi==null||price==null?"–":usd(d.oi*price)}</td><td class="${d.f==null?"na":cls(d.f)}">${d.f==null?"nicht erreichbar":fmt(d.f,4)+" %"}</td>`});
-  const oks=der.filter(d=>d.oi!=null);
-  const oiBtc=oks.length?oks.reduce((a,d)=>a+d.oi,0):null;
-  const fAvg=avg(der.filter(d=>d.f!=null).map(d=>d.f));
-  // Spot
-  const kk=kr&&kr.result&&kr.result.XXBTZUSD,ot=okT&&okT.data&&okT.data[0];
-  const sp=[{n:"Binance",p:price,v:bSpot?+bSpot.volume:null},
-    {n:"Coinbase",p:cb?+cb.last:null,v:cb?+cb.volume:null},
-    {n:"Kraken",p:kk?+kk.c[0]:null,v:kk?+kk.v[1]:null},
-    {n:"OKX",p:ot?+ot.last:null,v:ot?+ot.vol24h:null}];
-  const ts=$("tSpot").tBodies[0];ts.innerHTML="";
-  sp.forEach(s=>{if(s.p==null)miss.push("Spot "+s.n);
-    const r=ts.insertRow();r.innerHTML=`<td>${s.n}</td><td>${s.p==null?'<span class="na">nicht erreichbar</span>':fmt(s.p,0)+" $"}</td><td>${s.v==null?"–":fmt(s.v,0)}</td>`});
-  // CVD
-  const cs=cvd(kS),cf=cvd(kF);
-  if(!cs)miss.push("Spot-CVD");if(!cf)miss.push("Futures-CVD");
-  $("scvd").textContent=cs?fmt(cs.cvd,0):"–";$("scvd").className="big "+cls(cs&&cs.cvd);
-  $("fcvd").textContent=cf?fmt(cf.cvd,0):"–";$("fcvd").className="big "+cls(cf&&cf.cvd);
-  $("tk").textContent=(cs?fmt(cs.share,1)+" %":"–")+" / "+(cf?fmt(cf.share,1)+" %":"–");
-  // Stablecoins
-  let usdt=null,usdc=null;
-  if(sc&&sc.peggedAssets){const g=s=>{const a=sc.peggedAssets.find(x=>x.symbol===s);return a&&a.circulating?a.circulating.peggedUSD:null};usdt=g("USDT");usdc=g("USDC")}
-  if(usdt==null||usdc==null)miss.push("Stablecoins");
-  const stab=usdt!=null&&usdc!=null?usdt+usdc:null;
-  $("usdt").textContent=usd(usdt);$("usdc").textContent=usd(usdc);$("stab").textContent=usd(stab);
-  // KPIs
-  $("price").textContent=price==null?"–":fmt(price,0)+" $";
-  $("oi").textContent=oiBtc==null?"–":fmt(oiBtc,0)+" BTC";
-  $("fund").textContent=fAvg==null?"–":fmt(fAvg,4)+" %";
-  // Zusatzdaten
+  const price=tk?+tk.lastPrice:null,dp=tk?+tk.priceChangePercent:null;
   const cl=kD?kD.map(x=>+x[4]):[];
   const ma=n=>cl.length>=n?avg(cl.slice(-n)):null;
   const oh=Array.isArray(oiH)&&oiH.length>1?oiH:null;
-  const doi24=oh?pct(+oh[oh.length-1].sumOpenInterest,+oh[0].sumOpenInterest):null;
-  const fh=Array.isArray(fH)?avg(fH.map(x=>+x.fundingRate*100)):null;
-  const cbp=sp[1].p!=null&&price!=null?pct(sp[1].p,price):null;
-  const lsv=Array.isArray(lsr)&&lsr[0]?+lsr[0].longShortRatio:null;
-  const fg=fng&&fng.data&&fng.data[0]?{v:+fng.data[0].value,t:fng.data[0].value_classification}:null;
-  if(!kD)miss.push("Tageskerzen");if(!oh)miss.push("OI-Verlauf");if(!fg)miss.push("Fear&Greed");
-  const man=readMan();
+  let stab=null;
+  if(sc&&sc.peggedAssets){const g=s=>{const a=sc.peggedAssets.find(x=>x.symbol===s);return a&&a.circulating?a.circulating.peggedUSD:null};const u=g("USDT"),c=g("USDC");if(u!=null&&c!=null)stab=u+c}
   const hist=ls.get(KEY,[]);const prev=hist.length?hist[hist.length-1]:null;
-  const stabD=prev&&stab!=null?pct(stab,prev.stab):null;
-  const d={price,dp,ma50:ma(50),ma200:ma(200),rsi:rsi(cl),doi:doi24,f:fAvg,fh,sc:cs?cs.cvd:null,fc:cf?cf.cvd:null,cbp,lsv,fg,etf:man.etf,stabD};
+  const man=ls.get(MAN,null);
+  const d={price,dp,ma50:ma(50),ma200:ma(200),rsi:rsi(cl),
+    doi:oh?pct(+oh[oh.length-1].sumOpenInterest,+oh[0].sumOpenInterest):null,
+    f:fnd?+fnd.lastFundingRate*100:null,sc:cvd(kS),fc:cvd(kF),
+    cbp:cb&&price?pct(+cb.last,price):null,
+    lsv:Array.isArray(lsr)&&lsr[0]?+lsr[0].longShortRatio:null,
+    fg:fng&&fng.data&&fng.data[0]?{v:+fng.data[0].value,t:fng.data[0].value_classification}:null,
+    etf:man,stabD:prev&&stab!=null&&prev.stab!=null?pct(stab,prev.stab):null};
   const res=bewerte(d);
-  const snap={t:Date.now(),price,oiBtc,f:fAvg,sc:d.sc,fc:d.fc,stab,etf:man.etf,etf1:man.etf1,up:man.up,dn:man.dn,note:man.note,score:res.n?res.score:null};
-  if([price,oiBtc,fAvg,cs,stab].some(x=>x!=null)){hist.push(snap);ls.set(KEY,hist.slice(-60))}
-  setDelta("dprice",dp);setDelta("doi",doi24);setDelta("dstab",stabD);
-  zeige(res);renderHist();
-  $("ts").textContent="Datenstand: "+new Date().toLocaleString("de-DE")+" · Kurs- und OI-Änderung: 24 Stunden";
-  $("status").textContent=miss.length?"Nicht erreichbar oder fehlend: "+miss.join(", ")+". Details: "+[...new Set(errs)].join("; ")+".":"Alle Quellen geantwortet.";
+  $("price").textContent=price==null?"–":fmt(price,0)+" $";
+  $("dp").textContent=dp==null?"–":(dp>0?"+":"")+fmt(dp,1)+" %";$("dp").className=dp>0?"up":dp<0?"dn":"";
+  $("fg").textContent=d.fg?d.fg.v+" / 100":"–";
+  zeige(res);
+  if(price!=null){hist.push({t:Date.now(),price,stab,score:res.n>=5?res.score:null});ls.set(KEY,hist.slice(-60))}
+  renderHist();
+  $("ts").textContent="Stand: "+new Date().toLocaleString("de-DE");
+  $("status").textContent=errs.length?"Einige Quellen fehlen ("+[...new Set(errs)].join("; ")+"). Das Signal nutzt nur die verfügbaren Daten.":"";
   $("go").disabled=false;
 }
 
 function bewerte(d){
-  const F=[];const add=(n,w,s,wert)=>F.push({n,w,s,wert});
-  if(d.ma200!=null)add("Kurs vs. 200-Tage-Linie",2,d.price>d.ma200?1:-1,(d.price>d.ma200?"darüber":"darunter")+" ("+fmt(d.ma200)+")");
-  if(d.ma50!=null)add("Kurs vs. 50-Tage-Linie",1,d.price>d.ma50?1:-1,(d.price>d.ma50?"darüber":"darunter")+" ("+fmt(d.ma50)+")");
-  if(d.rsi!=null)add("RSI (14 Tage)",1,d.rsi<30?1:d.rsi>70?-1:0,fmt(d.rsi,0)+(d.rsi<30?" (überverkauft)":d.rsi>70?" (überkauft)":""));
-  if(d.dp!=null&&d.doi!=null){const pu=d.dp>0.5,pd=d.dp<-0.5,ou=d.doi>0.5,od=d.doi<-0.5;
-    const s=pu&&ou?1:pd&&ou?-1:0;
-    const t=pu&&ou?"Kurs ↑, OI ↑: Longs wachsen":pu&&od?"Kurs ↑, OI ↓: Short-Eindeckung":pd&&ou?"Kurs ↓, OI ↑: neue Shorts":pd&&od?"Kurs ↓, OI ↓: Long-Abbau":"Kurs/OI kaum verändert";
-    add("Kurs vs. Open Interest (24h)",1.5,s,t)}
-  if(d.f!=null)add("Funding",1,d.f>0.03?-1:d.f<-0.01?1:0,fmt(d.f,4)+" %"+(d.f>0.03?" (Longs überhitzt)":d.f<-0.01?" (Shorts dominieren)":" (neutral)"));
-  if(d.sc!=null)add("Spot-CVD 24h",1.5,d.sc>0?1:-1,fmt(d.sc,0)+" BTC");
-  if(d.fc!=null)add("Futures-CVD 24h",0.75,d.fc>0?1:-1,fmt(d.fc,0)+" BTC");
-  if(d.cbp!=null)add("Coinbase-Aufschlag (US-Nachfrage)",0.75,d.cbp>0.05?1:d.cbp<-0.05?-1:0,sign(d.cbp));
-  if(d.lsv!=null)add("Long/Short-Verhältnis Binance",0.5,d.lsv>1.8?-1:d.lsv<0.9?1:0,fmt(d.lsv,2)+(d.lsv>1.8?" (viele Longs)":d.lsv<0.9?" (viele Shorts)":""));
-  if(d.fg)add("Fear & Greed",1,d.fg.v<=25?1:d.fg.v>=75?-1:0,d.fg.v+" ("+d.fg.t+")");
-  if(d.etf!=null)add("ETF-Flow 5 Tage (manuell)",1.5,d.etf>500?1:d.etf<-500?-1:0,fmt(d.etf,0)+" Mio. $");
-  if(d.stabD!=null)add("Stablecoin-Supply seit letztem Stand",1,d.stabD>0.2?1:d.stabD<-0.2?-1:0,sign(d.stabD));
+  const F=[];const add=(g,w,s,t)=>F.push({g,w,s,t});
+  if(d.ma200!=null)add("Trend",2,d.price>d.ma200?1:-1,d.price>d.ma200?"Langfristig steigt der Kurs: Er liegt über seinem 200-Tage-Schnitt.":"Langfristig fällt der Kurs: Er liegt unter seinem 200-Tage-Schnitt.");
+  if(d.ma50!=null)add("Trend",1,d.price>d.ma50?1:-1,d.price>d.ma50?"Kurzfristig ist der Kurs über seinem 50-Tage-Schnitt.":"Kurzfristig ist der Kurs unter seinem 50-Tage-Schnitt.");
+  if(d.rsi!=null)add("Trend",1,d.rsi<30?1:d.rsi>70?-1:0,d.rsi<30?"Der Kurs ist stark gefallen (überverkauft). Eine Erholung wird wahrscheinlicher.":d.rsi>70?"Der Kurs ist stark gestiegen (überkauft). Das Rückschlagrisiko steigt.":"Das Tempo der Kursbewegung ist normal, weder überkauft noch überverkauft.");
+  if(d.sc!=null)add("Käufer und Verkäufer",1.5,d.sc>0?1:-1,d.sc>0?"Am Spotmarkt (echter Bitcoin-Kauf) waren in 24 Stunden die Käufer aggressiver.":"Am Spotmarkt (echter Bitcoin-Kauf) waren in 24 Stunden die Verkäufer aggressiver.");
+  if(d.fc!=null)add("Käufer und Verkäufer",.75,d.fc>0?1:-1,d.fc>0?"Bei den Wetten auf Kursänderungen (Futures) überwiegen Käufer.":"Bei den Wetten auf Kursänderungen (Futures) überwiegen Verkäufer.");
+  if(d.cbp!=null)add("Käufer und Verkäufer",.75,d.cbp>.05?1:d.cbp<-.05?-1:0,d.cbp>.05?"US-Anleger (Coinbase) zahlen einen Aufschlag: starke Nachfrage aus den USA.":d.cbp<-.05?"US-Anleger (Coinbase) zahlen weniger: schwache Nachfrage aus den USA.":"Keine auffällige Nachfrage aus den USA.");
+  if(d.dp!=null&&d.doi!=null){const pu=d.dp>.5,pd=d.dp<-.5,ou=d.doi>.5,od=d.doi<-.5;
+    add("Wetten mit Hebel",1.5,pu&&ou?1:pd&&ou?-1:0,pu&&ou?"Kurs und Hebel-Wetten steigen: Anleger setzen auf weiter steigende Kurse.":pu&&od?"Der Kurs steigt, weil Wetter auf fallende Kurse aussteigen müssen. Das hält oft nicht lange.":pd&&ou?"Der Kurs fällt, und neue Wetten auf fallende Kurse kommen dazu.":pd&&od?"Der Kurs fällt, weil Hebel-Wetten aufgelöst werden.":"Hebel-Wetten und Kurs sind in 24 Stunden kaum verändert.")}
+  if(d.f!=null)add("Wetten mit Hebel",1,d.f>.03?-1:d.f<-.01?1:0,d.f>.03?"Sehr viele wetten mit Hebel auf steigende Kurse. Das ist riskant und kann in einen Absturz münden.":d.f<-.01?"Viele wetten auf fallende Kurse. Das kann Kurssprünge nach oben auslösen.":"Wetten auf steigende und fallende Kurse sind ausgeglichen.");
+  if(d.lsv!=null)add("Wetten mit Hebel",.5,d.lsv>1.8?-1:d.lsv<.9?1:0,d.lsv>1.8?"Überdurchschnittlich viele Anleger setzen auf steigende Kurse.":d.lsv<.9?"Überdurchschnittlich viele Anleger setzen auf fallende Kurse.":"Anleger sind nicht einseitig positioniert.");
+  if(d.fg)add("Stimmung und Geld",1,d.fg.v<=25?1:d.fg.v>=75?-1:0,d.fg.v<=25?"Die Stimmung ist von Angst geprägt ("+d.fg.v+"/100). Das war historisch oft eine Kaufgelegenheit.":d.fg.v>=75?"Die Stimmung ist von Gier geprägt ("+d.fg.v+"/100). Das ist ein Warnsignal.":"Die Stimmung ist unauffällig ("+d.fg.v+"/100).");
+  if(d.etf!=null)add("Stimmung und Geld",1.5,d.etf>500?1:d.etf<-500?-1:0,d.etf>500?"Große Anleger kaufen Bitcoin-ETFs (Zuflüsse).":d.etf<-500?"Große Anleger verkaufen Bitcoin-ETFs (Abflüsse).":"Die ETF-Zu- und Abflüsse sind klein.");
+  if(d.stabD!=null)add("Stimmung und Geld",1,d.stabD>.2?1:d.stabD<-.2?-1:0,d.stabD>.2?"Mehr Stablecoins im Umlauf: frisches Geld im Krypto-Markt.":d.stabD<-.2?"Weniger Stablecoins im Umlauf: Geld verlässt den Krypto-Markt.":"Die Menge an Stablecoins ist seit dem letzten Stand unverändert.");
   const W=F.reduce((a,x)=>a+x.w,0);
-  const score=W?F.reduce((a,x)=>a+x.s*x.w,0)/W*100:0;
-  return{F,score,n:F.length,phase:phase(d)};
+  return{F,n:F.length,score:W?F.reduce((a,x)=>a+x.s*x.w,0)/W*100:0,phase:phase(d)};
 }
 function phase(d){
-  const od=d.doi!=null&&d.doi<-0.5,pos=d.sc!=null&&d.sc>0;
-  if(d.dp!=null&&d.dp>2&&od)return["Short Squeeze möglich","Kurs steigt deutlich bei fallendem OI: Shorts werden eingedeckt. Ohne Spot-Käufe ist das selten nachhaltig."];
-  if(d.ma50!=null&&d.price>d.ma50&&pos&&(d.etf==null||d.etf>0)&&(d.stabD==null||d.stabD>=0))return["Mögliche Trendwende","Kurs über der 50-Tage-Linie, Spot-Käufer aktiv und keine Abflüsse bei ETFs oder Stablecoins."];
-  if(d.ma200!=null&&d.price<d.ma200&&d.rsi!=null&&d.rsi<40&&pos&&d.f!=null&&d.f<=0.01)return["Mögliche Bodenbildung","Kurs weit unten, Spot-Käufer treten auf und das Funding ist nicht überhitzt. Bestätigung fehlt, bis ETF und Stablecoins drehen."];
-  if(d.ma50!=null&&d.price<d.ma50&&d.dp!=null&&d.dp>0.5)return["Technische Gegenreaktion","Kurs steigt unter der 50-Tage-Linie. Ohne mehr Spot-Nachfrage, ETF-Zuflüsse und Stablecoin-Wachstum ist das eher eine Erholung als eine Wende."];
-  return["Keine klare Phase","Die Daten passen zu keinem der Muster (Gegenreaktion, Squeeze, Boden, Trendwende)."];
+  const od=d.doi!=null&&d.doi<-.5,pos=d.sc!=null&&d.sc>0;
+  if(d.dp!=null&&d.dp>2&&od)return["Short Squeeze möglich","Der Kurs springt, weil Wetter auf fallende Kurse aussteigen müssen. Ohne echte Käufer hält so etwas selten."];
+  if(d.ma50!=null&&d.price>d.ma50&&pos&&(d.etf==null||d.etf>0)&&(d.stabD==null||d.stabD>=0))return["Mögliche Trendwende","Der Kurs steigt über seinen Schnitt, echte Käufer sind aktiv und es fließt kein Geld ab."];
+  if(d.ma200!=null&&d.price<d.ma200&&d.rsi!=null&&d.rsi<40&&pos&&d.f!=null&&d.f<=.01)return["Mögliche Bodenbildung","Der Kurs ist tief, echte Käufer treten auf und die Wetten sind nicht überhitzt. Bestätigt ist es erst, wenn auch Geld in den Markt fließt."];
+  if(d.ma50!=null&&d.price<d.ma50&&d.dp!=null&&d.dp>.5)return["Technische Gegenreaktion","Der Kurs erholt sich im Abwärtstrend. Ohne mehr Käufer und frisches Geld ist das eher eine kurze Erholung als eine Wende."];
+  return["Keine klare Phase","Die Lage passt zu keinem der typischen Muster."];
 }
 function zeige(r){
   const e=$("sig");
-  if(r.n<5){e.textContent="Zu wenig Daten";e.className="na";$("pin").style.left="50%"}
-  else{const s=r.score,lab=s>=30?"Kaufen-Tendenz":s<=-30?"Verkaufen-Tendenz":"Halten / abwarten";
-    e.textContent=lab+" ("+(s>0?"+":"")+fmt(s,0)+")";e.className=s>=30?"up":s<=-30?"dn":"ac";
-    $("pin").style.left="calc("+Math.max(0,Math.min(100,(s+100)/2))+"% - 2px)"}
+  if(r.n<5){e.textContent="Zu wenig Daten";e.className="na";$("pin").style.left="calc(50% - 2px)";$("phase").textContent="";$("hint").textContent="Es kamen weniger als 5 Datenquellen an. Versuche es später erneut.";$("groups").innerHTML="";return}
+  const s=r.score;
+  e.textContent=s>=30?"Eher kaufen":s<=-30?"Eher verkaufen":"Halten und abwarten";
+  e.className=s>=30?"up":s<=-30?"dn":"ac";
+  $("pin").style.left="calc("+Math.max(0,Math.min(100,(s+100)/2))+"% - 2px)";
   $("phase").textContent=r.phase[0]+": "+r.phase[1];
-  $("conf").textContent=r.n+" von 11 Faktoren verfügbar. Mit weniger Faktoren ist das Signal unzuverlässiger.";
-  const tb=$("tFac").tBodies[0];tb.innerHTML="";
-  r.F.forEach(x=>{const t=tb.insertRow();t.innerHTML=`<td>${x.n}</td><td></td><td class="${x.s>0?"up":x.s<0?"dn":"na"}">${x.s>0?"+":x.s<0?"−":"0"}</td><td class="na">${x.w}</td>`;t.cells[1].textContent=x.wert})
+  $("hint").textContent="Punktzahl "+(s>0?"+":"")+fmt(s,0)+" von ±100 (Grenze für „kaufen“ oder „verkaufen“: ±30), berechnet aus "+r.n+" Faktoren.";
+  const box=$("groups");box.innerHTML="";
+  ["Trend","Käufer und Verkäufer","Wetten mit Hebel","Stimmung und Geld"].forEach(g=>{
+    const f=r.F.filter(x=>x.g===g);if(!f.length)return;
+    const W=f.reduce((a,x)=>a+x.w,0),sc=f.reduce((a,x)=>a+x.s*x.w,0)/W;
+    const c=document.createElement("div");c.className="card grp";
+    const h=document.createElement("h2");const dot=document.createElement("span");dot.className="dot "+(sc>=.25?"g":sc<=-.25?"r":"y");h.appendChild(dot);h.appendChild(document.createTextNode(g));
+    const ul=document.createElement("ul");f.forEach(x=>{const li=document.createElement("li");li.textContent=x.t;ul.appendChild(li)});
+    c.appendChild(h);c.appendChild(ul);box.appendChild(c)});
 }
 function renderHist(){
-  const tb=$("tHist").tBodies[0];tb.innerHTML="";
-  ls.get(KEY,[]).slice().reverse().slice(0,15).forEach(h=>{
-    const r=tb.insertRow();
-    r.innerHTML=`<td>${new Date(h.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</td><td>${fmt(h.price,0)}</td><td>${fmt(h.oiBtc,0)}</td><td>${h.f==null?"–":fmt(h.f,4)+" %"}</td><td>${fmt(h.sc,0)}</td><td>${usd(h.stab)}</td><td>${h.score==null?"–":fmt(h.score,0)}</td>`});
+  const tb=$("tH").tBodies[0];tb.innerHTML="";
+  ls.get(KEY,[]).slice().reverse().slice(0,12).forEach(h=>{const r=tb.insertRow();
+    r.insertCell().textContent=new Date(h.t).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    r.insertCell().textContent=fmt(h.price,0)+" $";
+    r.insertCell().textContent=h.score==null?"–":(h.score>0?"+":"")+fmt(h.score,0)})
 }
-function readMan(){return{etf:num($("etf").value),etf1:num($("etf1").value),up:$("up").value.trim(),dn:$("dn").value.trim(),note:$("note").value.trim()}}
-function saveMan(){ls.set(MAN,readMan());$("status").textContent="Eingaben gespeichert. Sie gelten ab der nächsten Aktualisierung."}
-function loadMan(){const m=ls.get(MAN,{});$("etf").value=m.etf??"";$("etf1").value=m.etf1??"";$("up").value=m.up||"";$("dn").value=m.dn||"";$("note").value=m.note||""}
-$("go").onclick=refresh;$("save").onclick=saveMan;
-$("clr").onclick=()=>{if(confirm("Gesamten Verlauf löschen?")){ls.set(KEY,[]);renderHist();$("status").textContent="Verlauf gelöscht."}};
-loadMan();renderHist();
+$("go").onclick=refresh;
+$("save").onclick=()=>{const v=parseFloat($("etf").value.replace(",","."));ls.set(MAN,isFinite(v)?v:null);$("status").textContent=isFinite(v)?"ETF-Wert gespeichert. Tippe auf „Aktualisieren“.":"ETF-Wert entfernt."};
+$("clr").onclick=()=>{if(confirm("Verlauf löschen?")){ls.set(KEY,[]);renderHist()}};
+const m=ls.get(MAN,null);if(m!=null)$("etf").value=m;
+renderHist();
 </script>
 </body>
 </html>
